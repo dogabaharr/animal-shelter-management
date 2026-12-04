@@ -26,5 +26,10 @@ export const env = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'shelter_db',
+    // Cloud databases need an encrypted connection; at home (XAMPP) it stays off
+    ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: true } } : {}),
+    connectTimeout: 30000, // a sleeping free cloud database can take a few seconds to wake up
   },
+  // On the server, the built React app (client/dist) is served by Express too
+  clientDist: new URL('../../../client/dist/', import.meta.url),
 };

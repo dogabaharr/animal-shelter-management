@@ -17,9 +17,16 @@ const prepare = (sql) => sql
 
 async function main() {
   const { database, ...server } = env.db;
+  // At home the script creates the database. Cloud hosts create it for you and often don't
+  // allow CREATE DATABASE, so a failure here is fine as long as the database exists.
   const admin = await mysql.createConnection({ ...server, charset: 'utf8mb4' });
-  await admin.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
-  await admin.end();
+  try {
+    await admin.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+  } catch (err) {
+    console.log(`Veritabanı oluşturulamadı (${err.code}), var olan "${database}" kullanılacak.`);
+  } finally {
+    await admin.end();
+  }
 
   const conn = await mysql.createConnection({ ...env.db, charset: 'utf8mb4', multipleStatements: true });
   try {

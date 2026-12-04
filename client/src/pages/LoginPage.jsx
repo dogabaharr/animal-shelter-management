@@ -44,6 +44,13 @@ export default function LoginPage() {
         ) : (
           <p className={styles.lead}>Barınak paneline giriş yapın.</p>
         )}
+        {/* Only on the public demo site (built with VITE_DEMO=true): visitors can try the panel */}
+        {import.meta.env.VITE_DEMO === 'true' && !needsSetup && (
+          <p className={styles.demo}>
+            Demo hesabı: telefon <strong>0500 000 00 00</strong>, şifre <strong>demo1234</strong>.
+            Veriler uydurmadır ve zaman zaman sıfırlanır.
+          </p>
+        )}
 
         {needsSetup && (
           <label className={styles.field}>Adınız soyadınız

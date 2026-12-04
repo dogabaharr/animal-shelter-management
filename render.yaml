@@ -1,0 +1,33 @@
+# Render Blueprint: the free public DEMO (made-up data, reset on every start).
+# Render reads this file when you choose "New > Blueprint" and pick this repository.
+# The database is a free MariaDB elsewhere; its connection details are typed in on Render (never in Git).
+services:
+  - type: web
+    name: barinak-defteri-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    # Build the React app, then install the API. Express serves both from one address.
+    buildCommand: cd client && npm ci --include=dev && npm run build && cd ../server && npm ci --omit=dev
+    # Create/update the tables, reload the demo shelter, start the API
+    startCommand: cd server && npm run db:migrate && npm run seed:demo -- --reset && npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: VITE_DEMO
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_SSL
+        value: "true"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
