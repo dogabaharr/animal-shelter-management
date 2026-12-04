@@ -1,0 +1,10 @@
+node_modules/
+.env
+.jwt-secret
+server/uploads/
+client/dist/
+*.log
+.DS_Store
+# database dumps can contain personal data
+*.sql.bak
+server/database/backup*.sql
