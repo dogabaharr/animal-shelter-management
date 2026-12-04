@@ -1,0 +1,31 @@
+.screen {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+  background:
+    radial-gradient(circle at 15% 20%, var(--color-yellow-soft) 0, transparent 40%),
+    radial-gradient(circle at 85% 80%, var(--color-pink-soft) 0, transparent 40%),
+    var(--color-bg);
+}
+.card {
+  width: 100%; max-width: 400px; background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: 24px; padding: 32px 24px; display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 12px 40px rgba(24, 128, 95, 0.08);
+}
+.logo {
+  width: 60px; height: 60px; border-radius: 18px; background: var(--color-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; align-self: center;
+}
+.card h1 { text-align: center; font-size: 26px; }
+.lead { margin: 0; text-align: center; color: var(--color-text-muted); }
+.field { display: flex; flex-direction: column; gap: 8px; font-weight: 600; }
+.field input {
+  min-height: 50px; padding: 0 14px; border-radius: var(--radius-md); border: 1px solid var(--color-border-strong);
+  font-weight: 400;
+}
+.button {
+  min-height: 54px; border: 0; border-radius: var(--radius-lg); background: var(--color-primary); color: #fff;
+  font-size: 17px; font-weight: 600; cursor: pointer;
+}
+.button:disabled { background: #a9c9bd; }
+.error { margin: 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-pink-soft); color: #8a1f3d; font-weight: 600; }
+.hint { margin: 0; text-align: center; font-size: 13px; color: var(--color-text-muted); }
+.linkButton { min-height: 44px; border: 0; background: transparent; color: var(--color-primary); font-weight: 600; cursor: pointer; }
