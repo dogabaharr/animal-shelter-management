@@ -9,6 +9,9 @@ and every shelter gets a friendly public website with adoptable animals, donatio
 > geliştirilmiş bir web uygulamasıdır. Her barınağın ayrıca sahiplendirme, bağış (IBAN) ve gönüllülük
 > bilgilerini gösteren sevimli bir açık sitesi olur. Derneklere hiçbir ek maliyet çıkarmaz.
 
+**Live demo:** https://barinak-defteri-demo.onrender.com (made-up data; panel login `0500 000 00 00` / `demo1234`).
+The free server sleeps when idle, so the first visit can take about a minute.
+
 ![Public website](docs/screenshots/public-home.png)
 
 ## Why this project
@@ -120,6 +123,5 @@ Each shelter runs its own copy (one database per shelter), which keeps the first
 ## Roadmap
 
 - Automated tests (Vitest + Supertest)
-- Deployment on a free tier
 - One-time Excel import of existing records
 - Treatments and medication tracking
