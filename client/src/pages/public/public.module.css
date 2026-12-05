@@ -194,6 +194,8 @@
 @media (max-width: 520px) {
   .nav { flex-wrap: wrap; justify-content: center; width: 100%; gap: 0 2px; }
   .nav a { padding: 0 8px; font-size: 14px; white-space: nowrap; min-height: 36px; }
+  .nav { order: 1; } /* menu goes under; logo and "Personel girişi" share the top line */
+  .staffLogin { min-height: 36px; padding: 0 12px; font-size: 13px; }
 }
 
 /* Rescue report form */
@@ -228,3 +230,11 @@
   .teaser { display: none; }
   .site .meetBtn { min-height: 40px; font-size: 14px; padding: 0 14px; }
 }
+
+/* "Personel girişi" button at the top right of the public site */
+.staffLogin {
+  min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px;
+  border: 2px solid var(--green); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap;
+}
+.site .staffLogin { color: var(--green); background: #fff; }
+.staffLogin:hover { background: var(--mint); }

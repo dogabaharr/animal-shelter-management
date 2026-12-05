@@ -32,6 +32,8 @@ export default function PublicLayout() {
           {site?.showRescueForm && <Link to="/ihbar">İhbar et</Link>}
           {(site?.about_text || socialLinks(site).length > 0) && <a href="/#hakkimizda">Hakkımızda</a>}
         </nav>
+        {/* Staff sign-in: small but always visible at the top, so shelter staff find it easily */}
+        <Link to="/giris" className={s.staffLogin}>🔑 Personel girişi</Link>
       </header>
 
       <main>
