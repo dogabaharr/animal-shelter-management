@@ -238,3 +238,10 @@
 }
 .site .staffLogin { color: var(--green); background: #fff; }
 .staffLogin:hover { background: var(--mint); }
+
+/* Phones: the big round picture is smaller so the page starts with the text and buttons */
+@media (max-width: 600px) {
+  .hero { gap: 20px; padding-bottom: 32px; }
+  .heroArt { flex: 0 0 auto; width: 200px; max-width: 200px; font-size: 56px; }
+  .bubble { font-size: 14px; padding: 6px 12px; top: -4%; right: -16px; }
+}
