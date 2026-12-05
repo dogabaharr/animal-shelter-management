@@ -12,6 +12,7 @@ const NEEDS = [
   { icon: '✂️', title: 'Kısırlaştırma', tint: s.tintPink },
 ];
 const VOLUNTEER = ['🐾 Köpeklerle ilgilenmek', '🧹 Temizlik ve mama dağıtımı', '🚗 Veterinere taşıma', '🏠 Geçici yuva'];
+const PREVIEW_COUNT = 3;
 const TINTS = [s.tintYellow, s.tintPink, s.tintBlue, s.tintGreen];
 
 export default function HomePage() {
@@ -20,6 +21,10 @@ export default function HomePage() {
   const adoption = site?.showAdoption !== false;
   const { data: animals } = useApi('/public/animals');
   const heroPhoto = animals?.find((a) => a.photos.length > 0)?.photos[0];
+  // Show only a few animals first so the page stays short; the rest open with a button
+  const [showAll, setShowAll] = useState(false);
+  const visibleAnimals = showAll ? animals : animals?.slice(0, PREVIEW_COUNT);
+  const hiddenCount = (animals?.length ?? 0) - PREVIEW_COUNT;
 
   return (
     <>
@@ -67,7 +72,7 @@ export default function HomePage() {
           </div>
         )}
         <div className={s.grid}>
-          {animals?.map((a, i) => (
+          {visibleAnimals?.map((a, i) => (
             <Link key={a.id} to={`/hayvan/${a.id}`} className={s.animalCard}>
               <div className={`${s.animalPhoto} ${TINTS[i % TINTS.length]}`}>
                 {a.photos[0] ? <img src={a.photos[0]} alt={displayName(a)} loading="lazy" /> : <span aria-hidden="true">{speciesEmoji(a.species)}</span>}
@@ -81,6 +86,13 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+        {hiddenCount > 0 && (
+          <div className={s.moreRow}>
+            <button type="button" className={s.secondaryBtn} onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
+              {showAll ? 'Daha az göster' : `Tüm dostlarımızı gör (${hiddenCount} tane daha) 🐾`}
+            </button>
+          </div>
+        )}
       </section>
       )}
 

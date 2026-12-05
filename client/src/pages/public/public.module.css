@@ -215,3 +215,16 @@
 .legal h2 { font-size: 20px; margin: 28px 0 8px; color: var(--ink); }
 .legal ul { padding-left: 20px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 6px; }
 .legal p { margin: 0 0 12px; }
+
+/* "Show all animals" button under the first few cards */
+.moreRow { display: flex; justify-content: center; margin-top: 24px; }
+/* On phones the animal cards are small rows (photo left, name right) so the list stays short */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .animalCard { display: flex; border-radius: 22px; }
+  .animalPhoto { width: 120px; height: auto; min-height: 130px; flex-shrink: 0; font-size: 48px; }
+  .animalBody { padding: 12px 14px; gap: 6px; justify-content: center; min-width: 0; }
+  .animalBody h3 { font-size: 19px; }
+  .teaser { display: none; }
+  .site .meetBtn { min-height: 40px; font-size: 14px; padding: 0 14px; }
+}
