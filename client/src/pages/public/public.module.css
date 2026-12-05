@@ -217,7 +217,7 @@
 .legal p { margin: 0 0 12px; }
 
 /* "Show all animals" button under the first few cards */
-.moreRow { display: flex; justify-content: center; margin-top: 24px; }
+.moreRow { display: flex; justify-content: center; margin: 8px 0 24px; }
 /* On phones the animal cards are small rows (photo left, name right) so the list stays short */
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; gap: 14px; }
