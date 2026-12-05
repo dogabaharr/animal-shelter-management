@@ -78,3 +78,6 @@
   .avatar { display: none; }
   .topbar { gap: 8px; }
 }
+
+/* Phones: the menu button says "Menü" so people know the pages are behind it */
+.menuButton { width: auto; padding: 0 12px; gap: 6px; font-weight: 600; font-size: 15px; flex: none; }

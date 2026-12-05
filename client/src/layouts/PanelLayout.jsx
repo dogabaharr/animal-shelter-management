@@ -66,9 +66,10 @@ export default function PanelLayout() {
 
       <div className={styles.main}>
         <header className={styles.topbar}>
-          <button className={styles.menuButton} aria-label="Menüyü aç"
+          <button className={styles.menuButton} aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}>
             <Icon name="menu" />
+            <span className={styles.menuLabel}>Menü</span>
           </button>
           <form className={styles.search} onSubmit={handleSearch} role="search">
             <Icon name="search" size={18} />
