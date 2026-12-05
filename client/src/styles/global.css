@@ -61,3 +61,9 @@ textarea {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
+
+/* Nothing may make the page wider than the screen (no sideways scrolling on phones).
+   Long words (web addresses, IBANs) break instead of pushing the page wider. */
+html, body { max-width: 100%; overflow-x: clip; }
+body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, video { max-width: 100%; }
