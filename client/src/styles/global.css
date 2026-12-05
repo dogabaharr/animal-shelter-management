@@ -64,6 +64,9 @@ textarea {
 
 /* Nothing may make the page wider than the screen (no sideways scrolling on phones).
    Long words (web addresses, IBANs) break instead of pushing the page wider. */
-html, body { max-width: 100%; overflow-x: clip; }
+html, body { max-width: 100%; overflow-x: hidden; }
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
+/* iPhone zooms in when you tap a box with text smaller than 16px; then the page needs sideways scrolling */
+input, select, textarea { font-size: 16px; max-width: 100%; }
 body { overflow-wrap: break-word; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 img, svg, video { max-width: 100%; }
