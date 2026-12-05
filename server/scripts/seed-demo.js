@@ -83,7 +83,7 @@ async function main() {
 
     await conn.query(
       `UPDATE shelter_profile SET name = ?, phone = ?, city = ?, district = ?, address = ?, iban = ?, iban_holder = ?,
-              instagram_url = ?, x_url = ?, facebook_url = ?, about_text = ?, logo_path = NULL, kvkk_text = NULL, show_adoption = TRUE, show_rescue_form = TRUE WHERE id = 1`,
+              instagram_url = ?, x_url = ?, facebook_url = ?, about_text = ?, logo_path = NULL, kvkk_text = NULL, show_adoption = TRUE, show_rescue_form = TRUE, show_supply_needs = TRUE WHERE id = 1`,
       ['Mutlu Patiler Derneği', '05000000000', 'İzmir', 'Bornova', 'Örnek Mah. Patiler Sok. No: 1', 'TR000006200000000000000000',
         'Mutlu Patiler Derneği', 'instagram.com/mutlupatiler.demo', 'x.com/mutlupatiler_demo', 'facebook.com/mutlupatiler.demo',
         '2016 yılından beri sokak hayvanlarını tedavi ediyor, kısırlaştırıyor ve yuva buluyoruz. '

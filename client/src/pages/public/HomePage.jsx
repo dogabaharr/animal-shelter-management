@@ -105,6 +105,15 @@ export default function HomePage() {
             )}
           </div>
           <div>
+            {site?.supplyNeeds?.length > 0 && (
+              <div className={s.urgentNeeds}>
+                <h3 className={s.smallTitle}>🙏 Şu an ihtiyacımız var</h3>
+                <div className={s.needs}>
+                  {site.supplyNeeds.map((name) => <span key={name} className={`${s.need} ${s.tintPink}`}>{name}</span>)}
+                </div>
+                <p className={s.note}>Getirmek ya da göndermek istersen bizi araman yeterli.</p>
+              </div>
+            )}
             <h3 className={s.smallTitle}>Bağışların neye gidiyor?</h3>
             <div className={s.needs}>
               {NEEDS.map((n) => <span key={n.title} className={`${s.need} ${n.tint}`}>{n.icon} {n.title}</span>)}

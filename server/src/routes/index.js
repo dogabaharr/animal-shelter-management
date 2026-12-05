@@ -92,6 +92,7 @@ router.get('/settings/profile', m.getProfile);
 router.put('/settings/profile', validate(v.profileSchema), m.putProfile);
 router.patch('/settings/show-adoption', validate(v.toggleSchema), m.patchShowAdoption);
 router.patch('/settings/show-rescue-form', validate(v.toggleSchema), m.patchShowRescueForm);
+router.patch('/settings/show-supply-needs', validate(v.toggleSchema), m.patchShowSupplyNeeds);
 router.post('/settings/logo', uploadPhoto, m.postLogo);
 router.delete('/settings/logo', m.deleteLogo);
 router.post('/privacy/search', requireRole('admin'), validate(v.privacySearchSchema), m.postPrivacySearch);

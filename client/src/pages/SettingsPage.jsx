@@ -21,6 +21,7 @@ export default function SettingsPage() {
       <LogoSettings />
       <AdoptionSiteSetting />
       <RescueFormSetting />
+      <SupplyNeedsSetting />
       <SpeciesSettings />
       <VaccineSettings />
       <RequiredVaccineSettings />
@@ -89,6 +90,37 @@ function RescueFormSetting() {
       </p>
       <ChoiceChips label="Açık sitede ihbar formu" options={['Açık', 'Kapalı']}
         value={data.showRescueForm ? 'Açık' : 'Kapalı'} onChange={change} />
+      {error && <p className={ui.error} role="alert">{error}</p>}
+    </section>
+  );
+}
+
+// Supplies running low can be listed on the public site so donors know what to bring
+function SupplyNeedsSetting() {
+  const { data, reload } = useApi('/settings/profile');
+  const [error, setError] = useState('');
+
+  async function change(choice) {
+    setError('');
+    try {
+      await api.patch('/settings/show-supply-needs', { enabled: choice === 'Açık' });
+      reload();
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  if (!data) return null;
+  return (
+    <section className={ui.card}>
+      <h2>Açık sitede "İhtiyacımız var" listesi</h2>
+      <p className={ui.muted}>
+        {data.showSupplyNeeds
+          ? 'Açık: Stok sayfasında azalan malzemelerin sadece adları sitede "Şu an ihtiyacımız var" diye görünür. Miktarlar görünmez.'
+          : 'Kapalı: stok bilgisi sitede hiç görünmez.'}
+      </p>
+      <ChoiceChips label="Açık sitede ihtiyaç listesi" options={['Açık', 'Kapalı']}
+        value={data.showSupplyNeeds ? 'Açık' : 'Kapalı'} onChange={change} />
       {error && <p className={ui.error} role="alert">{error}</p>}
     </section>
   );

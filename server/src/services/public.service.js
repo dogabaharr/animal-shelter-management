@@ -9,12 +9,16 @@ import { createCase } from './rescue.service.js';
 export async function getSite() {
   const [[profile]] = await pool.query(
     `SELECT name, logo_path, phone, city, district, address, iban, iban_holder, instagram_url,
-            x_url, facebook_url, tiktok_url, youtube_url, about_text, kvkk_text, show_adoption, show_rescue_form
+            x_url, facebook_url, tiktok_url, youtube_url, about_text, kvkk_text, show_adoption, show_rescue_form, show_supply_needs
        FROM shelter_profile WHERE id = 1`);
   const [[counts]] = await pool.query(
     `SELECT SUM(status = 'adopted') AS adopted, SUM(status = 'adoptable' AND is_public_listed) AS waiting FROM animals`);
-  const { logo_path: logoPath, show_adoption: showAdoption, show_rescue_form: showRescueForm, ...rest } = profile;
-  return { ...rest, showAdoption: Boolean(showAdoption), showRescueForm: Boolean(showRescueForm), logoUrl: logoPath ? `/uploads/${logoPath}` : null, adoptedCount: Number(counts.adopted) || 0, waitingCount: Number(counts.waiting) || 0 };
+  // Supplies running low: only the item NAMES go to the public site, never amounts
+  const [low] = profile.show_supply_needs
+    ? await pool.query('SELECT name FROM supplies WHERE min_quantity IS NOT NULL AND quantity <= min_quantity ORDER BY name')
+    : [[]];
+  const { logo_path: logoPath, show_adoption: showAdoption, show_rescue_form: showRescueForm, show_supply_needs: _needs, ...rest } = profile;
+  return { ...rest, supplyNeeds: low.map((r) => r.name), showAdoption: Boolean(showAdoption), showRescueForm: Boolean(showRescueForm), logoUrl: logoPath ? `/uploads/${logoPath}` : null, adoptedCount: Number(counts.adopted) || 0, waitingCount: Number(counts.waiting) || 0 };
 }
 
 // When a shelter turns off adoptions on its website, no animal is shown or can be applied for

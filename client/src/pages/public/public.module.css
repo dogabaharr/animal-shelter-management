@@ -245,3 +245,8 @@
   .heroArt { flex: 0 0 auto; width: 200px; max-width: 200px; font-size: 56px; }
   .bubble { font-size: 14px; padding: 6px 12px; top: -4%; right: -16px; }
 }
+
+/* "Şu an ihtiyacımız var": supplies running low, names only */
+.urgentNeeds { background: #fff3f5; border: 2px dashed #f4b6c4; border-radius: 24px; padding: 18px 20px; margin-bottom: 24px; }
+.urgentNeeds .need { background: #fff; }
+.urgentNeeds .note { margin-bottom: 0; }

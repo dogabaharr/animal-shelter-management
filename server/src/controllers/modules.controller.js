@@ -32,6 +32,7 @@ export const patchRescueStatus = async (req, res) => ok(res, await rescue.update
 export const getProfile = async (req, res) => ok(res, await settings.getProfile());
 export const putProfile = async (req, res) => ok(res, await settings.updateProfile(req.body));
 export const patchShowAdoption = async (req, res) => ok(res, await settings.setShowAdoption(req.body.enabled));
+export const patchShowSupplyNeeds = async (req, res) => ok(res, await settings.setShowSupplyNeeds(req.body.enabled));
 export const patchShowRescueForm = async (req, res) => ok(res, await settings.setShowRescueForm(req.body.enabled));
 export const postLogo = async (req, res) => ok(res, await settings.setLogo(req.file));
 export const deleteLogo = async (req, res) => ok(res, await settings.removeLogo());
