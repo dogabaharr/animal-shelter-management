@@ -74,6 +74,12 @@ router.post('/expense-categories', validate(nameSchema), m.postExpenseCategory);
 router.get('/expenses', m.getExpenses);
 router.post('/expenses', validate(v.expenseSchema), m.postExpense);
 
+router.get('/supplies', m.getSupplies);
+router.post('/supplies', validate(v.supplySchema), m.postSupply);
+router.put('/supplies/:id', validate(v.supplyUpdateSchema), m.putSupply);
+router.patch('/supplies/:id/quantity', validate(v.supplyChangeSchema), m.patchSupplyQuantity);
+router.delete('/supplies/:id', m.deleteSupply);
+
 router.get('/adoption-applications', m.getApplications);
 router.post('/adoption-applications', validate(v.applicationSchema), m.postApplication);
 router.post('/adoption-applications/:id/decision', validate(v.decisionSchema), m.postDecision);

@@ -1,4 +1,5 @@
 import { pool } from '../config/db.js';
+import { listLowSupplies } from './supply.service.js';
 
 // Numbers for the panel home page
 export async function getSummary() {
@@ -51,5 +52,6 @@ export async function getSummary() {
     bySpecies: bySpecies.map((r) => ({ name: r.name, count: Number(r.count) })),
     upcomingVaccines: upcoming,
     recentActivity: recent,
+    lowSupplies: await listLowSupplies(),
   };
 }

@@ -41,3 +41,10 @@
 .barFill { display: block; height: 100%; background: var(--color-primary); border-radius: 999px; }
 .logRow { padding: 6px 0; }
 .logRow span { display: inline-block; width: 48px; }
+
+/* "Stok azaldı" reminder under the summary cards */
+.stockAlert {
+  display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-lg);
+  background: var(--color-warning-soft); color: var(--color-warning-text); text-decoration: none; font-size: 15px;
+}
+.stockAlert:hover { filter: brightness(0.98); }

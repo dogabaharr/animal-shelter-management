@@ -42,7 +42,7 @@ const ANIMALS = [
 const DATA_TABLES = [
   'activity_logs', 'donations', 'animal_needs', 'rescue_case_updates', 'rescue_cases', 'adoption_followups',
   'adoptions', 'adoption_applications', 'contacts', 'treatment_medications', 'treatments', 'vaccinations',
-  'expenses', 'animal_photos', 'animals', 'users',
+  'expenses', 'animal_photos', 'animals', 'users', 'supplies',
 ];
 
 async function idByName(conn, table, name) {
@@ -165,6 +165,19 @@ async function main() {
     for (const [offset, name, amount, description] of expenses) {
       await conn.query('INSERT INTO expenses (spent_on, category_id, amount, description, created_by) VALUES (?, ?, ?, ?, ?)',
         [day(offset), await cat(name), amount, description, admin.insertId]);
+    }
+
+    // Supplies on hand; cat food is running low so the home page shows a reminder
+    const supplies = [
+      ['Köpek maması', 'kg', 85, 30],
+      ['Kedi maması', 'kg', 6, 10],
+      ['Kedi kumu', 'torba', 4, 3],
+      ['Pire-kene damlası', 'adet', 12, 5],
+      ['Battaniye', 'adet', 20, null],
+      ['Çamaşır suyu', 'litre', 8, 2],
+    ];
+    for (const [name, unit, quantity, min] of supplies) {
+      await conn.query('INSERT INTO supplies (name, unit, quantity, min_quantity) VALUES (?, ?, ?, ?)', [name, unit, quantity, min]);
     }
 
     // Donations that reached the bank account

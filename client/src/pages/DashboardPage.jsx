@@ -75,6 +75,16 @@ export default function DashboardPage() {
           actionLabel="İlk hayvanı ekle" actionTo="/panel/hayvanlar/yeni" />
       )}
 
+      {data.lowSupplies?.length > 0 && (
+        <Link to="/panel/stok" className={styles.stockAlert}>
+          <span aria-hidden="true">🥣</span>
+          <span>
+            <strong>Stok azaldı:</strong>{' '}
+            {data.lowSupplies.map((s) => `${s.name} (${s.quantity.toLocaleString('tr-TR')} ${s.unit})`).join(', ')}
+          </span>
+        </Link>
+      )}
+
       <section className={styles.cards} aria-label="Özet">
         {cards.map((item) => (
           <div key={item.label} className={styles.card}>

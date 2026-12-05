@@ -18,6 +18,7 @@ const MENU = [
   { to: '/panel/sahiplendirme', label: 'Sahiplendirme', icon: 'heart' },
   { to: '/panel/ihbar', label: 'İhbar ve nakil', icon: 'phone' },
   { to: '/panel/bagislar', label: 'Bağışlar', icon: 'gift' },
+  { to: '/panel/stok', label: 'Stok', icon: 'box' },
   { to: '/panel/giderler', label: 'Giderler', icon: 'receipt' },
 ];
 

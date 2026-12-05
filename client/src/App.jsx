@@ -8,6 +8,7 @@ import AddAnimalPage from './pages/AddAnimalPage.jsx';
 import QuickCountPage from './pages/QuickCountPage.jsx';
 import HealthPage from './pages/HealthPage.jsx';
 import DonationsPage from './pages/DonationsPage.jsx';
+import SuppliesPage from './pages/SuppliesPage.jsx';
 import ExpensesPage from './pages/ExpensesPage.jsx';
 import AdoptionPage from './pages/AdoptionPage.jsx';
 import RescuePage from './pages/RescuePage.jsx';
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="ihbar" element={<RescuePage />} />
         <Route path="bagislar" element={<DonationsPage />} />
         <Route path="giderler" element={<ExpensesPage />} />
+        <Route path="stok" element={<SuppliesPage />} />
         <Route path="ayarlar" element={<SettingsPage />} />
       </Route>
 

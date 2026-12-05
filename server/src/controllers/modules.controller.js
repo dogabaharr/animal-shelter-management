@@ -5,6 +5,7 @@ import * as adoption from '../services/adoption.service.js';
 import * as rescue from '../services/rescue.service.js';
 import * as settings from '../services/settings.service.js';
 import * as privacy from '../services/privacy.service.js';
+import * as supplies from '../services/supply.service.js';
 import { today } from '../validators/common.js';
 
 const ok = (res, data, status = 200) => res.status(status).json({ success: true, data });
@@ -40,3 +41,10 @@ export const postExpenseCategory = async (req, res) => ok(res, await settings.ad
 // KVKK: find a person by phone and delete their data when they ask (admin only)
 export const postPrivacySearch = async (req, res) => ok(res, await privacy.findContactsByPhone(req.body.phone));
 export const postPrivacyErase = async (req, res) => ok(res, await privacy.eraseContact(Number(req.params.id)));
+
+// Supplies (stock): panel only
+export const getSupplies = async (req, res) => ok(res, await supplies.listSupplies());
+export const postSupply = async (req, res) => ok(res, await supplies.createSupply(req.body), 201);
+export const putSupply = async (req, res) => ok(res, await supplies.updateSupply(Number(req.params.id), req.body));
+export const patchSupplyQuantity = async (req, res) => ok(res, await supplies.changeQuantity(Number(req.params.id), req.body.change));
+export const deleteSupply = async (req, res) => ok(res, await supplies.deleteSupply(Number(req.params.id)));

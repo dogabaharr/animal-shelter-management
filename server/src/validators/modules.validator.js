@@ -79,3 +79,20 @@ export const vaccineTypeSchema = z.object({
   repeatDays: z.coerce.number().int().positive('Gün sayısı sıfırdan büyük olmalı.').max(3650).optional().nullable()
     .transform((v) => v || null),
 });
+
+// Supplies (stock)
+const supplyAmount = (label) => z.coerce.number({ message: `${label} sayı olmalı.` })
+  .min(0, `${label} eksi olamaz.`).max(1000000, `${label} çok büyük.`);
+const supplyFields = {
+  name: z.string().trim().min(2, 'Malzemenin adını yazın.').max(80, 'En fazla 80 karakter.'),
+  unit: z.string().trim().min(1, 'Birim seçin.').max(20),
+  minQuantity: z.union([z.literal(''), z.null(), supplyAmount('Uyarı miktarı')]).optional()
+    .transform((v) => (v === '' || v === undefined ? null : v)),
+};
+export const supplySchema = z.object({ ...supplyFields, quantity: supplyAmount('Miktar').default(0) });
+export const supplyUpdateSchema = z.object(supplyFields);
+export const supplyChangeSchema = z.object({
+  change: z.coerce.number({ message: 'Miktar yazın.' })
+    .refine((v) => v !== 0, 'Miktar sıfır olamaz.')
+    .refine((v) => Math.abs(v) <= 1000000, 'Miktar çok büyük.'),
+});
