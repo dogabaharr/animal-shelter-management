@@ -36,6 +36,8 @@ So the design rules were:
 - Rescue reports (ihbar) by phone or from the public site, with an optional map pin, tracked until closed
 - Stock: the shelter adds and removes its own items (food, litter, medicine...), "+ Arrived" / "− Used" quick buttons,
   and an optional warning level that shows a "low stock" banner on the dashboard
+- Volunteers: a simple list with call / WhatsApp buttons, tasks with a person and a date, "done" in one tap,
+  a WhatsApp reminder and each volunteer's history
 - Donations and expenses by month
 - Settings: shelter details, logo, social media links, IBAN, vaccine/species/expense lists, staff accounts, adoption section, rescue form and public needs list on/off
 
@@ -77,7 +79,7 @@ So the design rules were:
 | --- | --- |
 | Frontend | React 19, React Router 7, Vite, CSS Modules |
 | Backend | Node.js, Express 5, Zod, bcrypt, JSON Web Tokens, Multer + Sharp (images) |
-| Database | MariaDB 10.11 (MySQL-compatible; 26 tables, numbered SQL migrations) |
+| Database | MariaDB 10.11 (MySQL-compatible; 28 tables, numbered SQL migrations) |
 
 ```
 client/                 React app (panel + public site)
@@ -89,7 +91,7 @@ server/                 REST API
   src/controllers/      read the request, send the response
   src/services/         business logic and SQL
   src/validators/       Zod schemas for every form
-  database/migrations/  000_...sql to 017_...sql
+  database/migrations/  000_...sql to 018_...sql
   scripts/              db:migrate and seed:demo
 ```
 
@@ -121,7 +123,7 @@ npm run dev                   # http://localhost:5173
 
 The schema is normalized, with foreign keys, `CHECK` constraints and indexes for the common lists.
 Main tables: `animals`, `animal_photos`, `vaccinations`, `vaccine_types`, `adoption_applications`, `adoptions`,
-`contacts`, `rescue_cases`, `donations`, `expenses`, `supplies`, `users`, `shelter_profile`, `activity_logs`.
+`contacts`, `rescue_cases`, `donations`, `expenses`, `supplies`, `volunteers`, `volunteer_tasks`, `users`, `shelter_profile`, `activity_logs`.
 Each shelter runs its own copy (one database per shelter), which keeps the first version simple.
 
 ## Demo photos
@@ -131,7 +133,6 @@ see [server/scripts/demo-photos/CREDITS.md](server/scripts/demo-photos/CREDITS.m
 
 ## Roadmap
 
-- Volunteer management (volunteer list and task assignment)
 
 - Automated tests (Vitest + Supertest)
 - One-time Excel import of existing records

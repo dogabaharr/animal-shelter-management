@@ -1,6 +1,6 @@
 // Rules for donations, expenses, adoption, rescue and settings forms
 import { z } from 'zod';
-import { pastDate, optionalText, phone, money } from './common.js';
+import { pastDate, optionalText, phone, money, isoDate } from './common.js';
 
 const requiredPhone = phone.refine((v) => v !== null, 'Telefon numarası yazın.');
 const id = (msg) => z.coerce.number({ message: msg }).int().positive(msg);
@@ -96,3 +96,17 @@ export const supplyChangeSchema = z.object({
     .refine((v) => v !== 0, 'Miktar sıfır olamaz.')
     .refine((v) => Math.abs(v) <= 1000000, 'Miktar çok büyük.'),
 });
+
+// Volunteers and their tasks
+export const volunteerSchema = z.object({
+  fullName: z.string().trim().min(2, 'Gönüllünün adını yazın.').max(100, 'En fazla 100 karakter.'),
+  phone,
+  note: optionalText(200),
+});
+export const taskSchema = z.object({
+  title: z.string().trim().min(2, 'Görevi yazın.').max(120, 'En fazla 120 karakter.'),
+  volunteerId: z.union([z.literal(''), z.null(), z.coerce.number().int().positive()]).optional()
+    .transform((v) => (v === '' || v === undefined ? null : v)),
+  dueOn: z.union([z.literal(''), z.null(), isoDate]).optional().transform((v) => v || null),
+});
+export const taskDoneSchema = z.object({ done: z.boolean() });

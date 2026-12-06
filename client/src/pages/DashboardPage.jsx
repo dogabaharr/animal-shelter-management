@@ -85,6 +85,13 @@ export default function DashboardPage() {
         </Link>
       )}
 
+      {data.volunteerTasksDue > 0 && (
+        <Link to="/panel/gonulluler" className={styles.stockAlert}>
+          <span aria-hidden="true">🤝</span>
+          <span><strong>Gönüllü görevi:</strong> bugün ya da daha önce yapılması gereken {data.volunteerTasksDue} görev var.</span>
+        </Link>
+      )}
+
       <section className={styles.cards} aria-label="Özet">
         {cards.map((item) => (
           <div key={item.label} className={styles.card}>

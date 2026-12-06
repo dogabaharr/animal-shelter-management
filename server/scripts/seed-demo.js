@@ -42,7 +42,7 @@ const ANIMALS = [
 const DATA_TABLES = [
   'activity_logs', 'donations', 'animal_needs', 'rescue_case_updates', 'rescue_cases', 'adoption_followups',
   'adoptions', 'adoption_applications', 'contacts', 'treatment_medications', 'treatments', 'vaccinations',
-  'expenses', 'animal_photos', 'animals', 'users', 'supplies',
+  'expenses', 'animal_photos', 'animals', 'users', 'supplies', 'volunteer_tasks', 'volunteers',
 ];
 
 async function idByName(conn, table, name) {
@@ -178,6 +178,34 @@ async function main() {
     ];
     for (const [name, unit, quantity, min] of supplies) {
       await conn.query('INSERT INTO supplies (name, unit, quantity, min_quantity) VALUES (?, ?, ?, ?)', [name, unit, quantity, min]);
+    }
+
+    // Volunteers and the jobs given to them (made-up people, 0500 test numbers)
+    const volunteerRows = [
+      ['Selin Y.', '05000000101', 'Hafta sonları müsait'],
+      ['Emre K.', '05000000102', 'Arabası var, veterinere götürebilir'],
+      ['Derya A.', '05000000103', 'Fotoğraf çekiyor'],
+      ['Burak T.', '05000000104', null],
+    ];
+    const vid = {};
+    for (const [name, phone, note] of volunteerRows) {
+      const [r] = await conn.query('INSERT INTO volunteers (full_name, phone, note) VALUES (?, ?, ?)', [name, phone, note]);
+      vid[name] = r.insertId;
+    }
+    // [title, volunteer, due (days from today), done (days ago) or null]
+    const tasks = [
+      ['Mama dağıtımı (sokak noktaları)', 'Selin Y.', 0, null],
+      ['Pamuk\'u aşıya götürme', 'Emre K.', 2, null],
+      ['Yuva arayanların fotoğrafları', 'Derya A.', 5, null],
+      ['Barınak temizliği', null, 1, null],
+      ['Mama dağıtımı (sokak noktaları)', 'Selin Y.', -7, 7],
+      ['Boncuk\'u veterinere götürme', 'Emre K.', -4, 4],
+      ['Stant: Kordon pazarı', 'Burak T.', -12, 12],
+      ['Fotoğraf çekimi', 'Derya A.', -9, 9],
+    ];
+    for (const [title, who, due, doneAgo] of tasks) {
+      await conn.query('INSERT INTO volunteer_tasks (title, volunteer_id, due_on, done_at) VALUES (?, ?, ?, ?)',
+        [title, who ? vid[who] : null, day(due), doneAgo === null ? null : `${day(-doneAgo)} 17:00:00`]);
     }
 
     // Donations that reached the bank account

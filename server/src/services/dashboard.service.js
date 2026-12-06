@@ -1,5 +1,6 @@
 import { pool } from '../config/db.js';
 import { listLowSupplies } from './supply.service.js';
+import { countTasksDueToday } from './volunteer.service.js';
 
 // Numbers for the panel home page
 export async function getSummary() {
@@ -53,5 +54,6 @@ export async function getSummary() {
     upcomingVaccines: upcoming,
     recentActivity: recent,
     lowSupplies: await listLowSupplies(),
+    volunteerTasksDue: await countTasksDueToday(),
   };
 }

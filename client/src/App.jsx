@@ -9,6 +9,7 @@ import QuickCountPage from './pages/QuickCountPage.jsx';
 import HealthPage from './pages/HealthPage.jsx';
 import DonationsPage from './pages/DonationsPage.jsx';
 import SuppliesPage from './pages/SuppliesPage.jsx';
+import VolunteersPage from './pages/VolunteersPage.jsx';
 import ExpensesPage from './pages/ExpensesPage.jsx';
 import AdoptionPage from './pages/AdoptionPage.jsx';
 import RescuePage from './pages/RescuePage.jsx';
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="bagislar" element={<DonationsPage />} />
         <Route path="giderler" element={<ExpensesPage />} />
         <Route path="stok" element={<SuppliesPage />} />
+        <Route path="gonulluler" element={<VolunteersPage />} />
         <Route path="ayarlar" element={<SettingsPage />} />
       </Route>
 

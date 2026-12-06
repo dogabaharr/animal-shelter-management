@@ -80,6 +80,16 @@ router.put('/supplies/:id', validate(v.supplyUpdateSchema), m.putSupply);
 router.patch('/supplies/:id/quantity', validate(v.supplyChangeSchema), m.patchSupplyQuantity);
 router.delete('/supplies/:id', m.deleteSupply);
 
+router.get('/volunteers', m.getVolunteers);
+router.post('/volunteers', validate(v.volunteerSchema), m.postVolunteer);
+router.put('/volunteers/:id', validate(v.volunteerSchema), m.putVolunteer);
+router.delete('/volunteers/:id', m.deleteVolunteer);
+router.get('/volunteer-tasks', m.getVolunteerTasks);
+router.post('/volunteer-tasks', validate(v.taskSchema), m.postVolunteerTask);
+router.put('/volunteer-tasks/:id', validate(v.taskSchema), m.putVolunteerTask);
+router.patch('/volunteer-tasks/:id/done', validate(v.taskDoneSchema), m.patchVolunteerTaskDone);
+router.delete('/volunteer-tasks/:id', m.deleteVolunteerTask);
+
 router.get('/adoption-applications', m.getApplications);
 router.post('/adoption-applications', validate(v.applicationSchema), m.postApplication);
 router.post('/adoption-applications/:id/decision', validate(v.decisionSchema), m.postDecision);

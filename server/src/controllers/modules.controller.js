@@ -6,6 +6,7 @@ import * as rescue from '../services/rescue.service.js';
 import * as settings from '../services/settings.service.js';
 import * as privacy from '../services/privacy.service.js';
 import * as supplies from '../services/supply.service.js';
+import * as volunteers from '../services/volunteer.service.js';
 import { today } from '../validators/common.js';
 
 const ok = (res, data, status = 200) => res.status(status).json({ success: true, data });
@@ -49,3 +50,13 @@ export const postSupply = async (req, res) => ok(res, await supplies.createSuppl
 export const putSupply = async (req, res) => ok(res, await supplies.updateSupply(Number(req.params.id), req.body));
 export const patchSupplyQuantity = async (req, res) => ok(res, await supplies.changeQuantity(Number(req.params.id), req.body.change));
 export const deleteSupply = async (req, res) => ok(res, await supplies.deleteSupply(Number(req.params.id)));
+
+export const getVolunteers = async (req, res) => ok(res, await volunteers.listVolunteers());
+export const postVolunteer = async (req, res) => ok(res, await volunteers.createVolunteer(req.body), 201);
+export const putVolunteer = async (req, res) => ok(res, await volunteers.updateVolunteer(Number(req.params.id), req.body));
+export const deleteVolunteer = async (req, res) => ok(res, await volunteers.deleteVolunteer(Number(req.params.id)));
+export const getVolunteerTasks = async (req, res) => ok(res, await volunteers.listTasks());
+export const postVolunteerTask = async (req, res) => ok(res, await volunteers.createTask(req.body), 201);
+export const putVolunteerTask = async (req, res) => ok(res, await volunteers.updateTask(Number(req.params.id), req.body));
+export const patchVolunteerTaskDone = async (req, res) => ok(res, await volunteers.setTaskDone(Number(req.params.id), req.body.done));
+export const deleteVolunteerTask = async (req, res) => ok(res, await volunteers.deleteTask(Number(req.params.id)));
